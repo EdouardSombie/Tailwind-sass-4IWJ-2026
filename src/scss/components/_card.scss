@@ -17,6 +17,8 @@
     position: relative;
     @include m.flexbox($dir: column);
     padding: f.rem(32);
+    box-shadow: 0 0.125rem 0.25rem
+      color-mix(in oklab, var(--black) 25%, transparent);
     &__header {
       position: absolute;
       top: f.rem(16);
@@ -38,16 +40,18 @@
       text-align: center;
       margin-top: 0;
       margin-bottom: f.rem(12);
-      background: linear-gradient(var(--pink), var(--orange));
+      background: linear-gradient(var(--pink), var(--orange) 70%);
       color: transparent;
       background-clip: text;
+      line-height: 1.1;
     }
     &__subtitle {
       font-size: f.rem(20);
       font-weight: 400;
       margin-top: 0;
-      margin-bottom: f.rem(12);
+      margin-bottom: f.rem(24);
       text-align: center;
+      line-height: 1.1;
     }
     &__separator {
       width: 100%;
@@ -68,7 +72,11 @@
         position: absolute;
         inset: f.rem(-32);
         bottom: f.rem(-60);
-        background: linear-gradient(-187deg, var(--orange), var(--pink) 55%);
+        background: linear-gradient(
+          -187deg,
+          var(--orange) -20%,
+          var(--pink) 65%
+        );
         transform: skewY(7deg);
       }
     }

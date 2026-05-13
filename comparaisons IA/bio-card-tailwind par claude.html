@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bio Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { nunito: ['Nunito', 'sans-serif'] },
+          colors: {
+            card: '#1e2640',
+            navy: '#1a1f2e',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .name-gradient {
+      background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-gradient {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 40%, #ff6eb4 100%);
+    }
+    .wave-top::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: inherit;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-navy flex items-center justify-center font-nunito">
+
+  <div class="w-[300px] bg-card rounded-2xl overflow-hidden shadow-2xl relative">
+
+    <!-- Send button -->
+    <div class="absolute top-3.5 right-3.5 w-9 h-9 bg-emerald-400 rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform z-10">
+      <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24">
+        <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
+      </svg>
+    </div>
+
+    <!-- Avatar -->
+    <div class="flex justify-center pt-10 pb-4">
+      <div class="w-28 h-28 rounded-full overflow-hidden border-2 border-[#2a3050] bg-[#2a2a3a]">
+        <img
+          src="https://i.pravatar.cc/150?img=12"
+          alt="Rei Nanto Suichō"
+          class="w-full h-full object-cover grayscale"
+        />
+      </div>
+    </div>
+
+    <!-- Name & Role -->
+    <div class="text-center px-5 pb-4">
+      <h2 class="name-gradient text-xl font-extrabold mb-1">Rei Nanto Suichō</h2>
+      <p class="text-[#8a93b2] text-sm font-semibold tracking-wide">Responsable RH</p>
+    </div>
+
+    <!-- Divider -->
+    <div class="mx-5 mb-4 h-px bg-gradient-to-r from-transparent via-[#3a4060] to-transparent"></div>
+
+    <!-- Bio -->
+    <p class="text-[#8a93b2] text-[0.78rem] text-center leading-relaxed px-6 pb-7">
+      Rei is believed to be responsible for her murder, as wounds associated with Nanto Suicho Ken
+      are found on her corpse, and Rei is forced to go on the run from the city's elite guardians,
+      the Valkyries, led by Frieda.
+    </p>
+
+    <!-- Footer -->
+    <div class="relative h-20">
+      <div class="footer-gradient wave-top absolute inset-0 rounded-b-2xl"></div>
+      <div class="relative z-10 flex items-center justify-center gap-4 h-full pt-3">
+
+        <!-- Twitter -->
+        <div class="w-9 h-9 rounded-full bg-white/25 flex items-center justify-center cursor-pointer hover:bg-white/40 hover:-translate-y-0.5 transition-all">
+          <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0022.43.36a9 9 0 01-2.88 1.1A4.52 4.52 0 0016.11 0c-2.5 0-4.52 2.02-4.52 4.52 0 .35.04.7.11 1.03C7.69 5.4 4.07 3.58 1.64.9a4.52 4.52 0 00-.61 2.27c0 1.57.8 2.95 2.01 3.76a4.5 4.5 0 01-2.05-.57v.06c0 2.19 1.56 4.02 3.63 4.43a4.55 4.55 0 01-2.04.08c.58 1.8 2.25 3.1 4.24 3.13A9.06 9.06 0 010 19.54a12.8 12.8 0 006.92 2.03c8.3 0 12.85-6.88 12.85-12.85 0-.2 0-.39-.01-.58A9.17 9.17 0 0023 3z"/>
+          </svg>
+        </div>
+
+        <!-- Facebook -->
+        <div class="w-9 h-9 rounded-full bg-white/25 flex items-center justify-center cursor-pointer hover:bg-white/40 hover:-translate-y-0.5 transition-all">
+          <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+          </svg>
+        </div>
+
+        <!-- Google -->
+        <div class="w-9 h-9 rounded-full bg-white/25 flex items-center justify-center cursor-pointer hover:bg-white/40 hover:-translate-y-0.5 transition-all">
+          <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24">
+            <path d="M21.35 11.1H12v2.8h5.35C16.8 16 14.6 17.4 12 17.4c-3.03 0-5.5-2.46-5.5-5.5s2.47-5.5 5.5-5.5c1.42 0 2.7.54 3.67 1.42l2.1-2.1A9.18 9.18 0 0012 3.4C7.24 3.4 3.4 7.24 3.4 12s3.84 8.6 8.6 8.6c4.96 0 8.25-3.49 8.25-8.4 0-.57-.06-1.12-.16-1.65l-.74.55z"/>
+          </svg>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="w-9 h-9 rounded-full bg-white/25 flex items-center justify-center cursor-pointer hover:bg-white/40 hover:-translate-y-0.5 transition-all">
+          <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 110-4 2 2 0 010 4z"/>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
