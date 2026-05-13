@@ -1,0 +1,14 @@
+@mixin flexbox($dir: row, $wrap: nowrap, $justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  flex-direction: $dir;
+  flex-wrap: $wrap;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+@mixin resetList() {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

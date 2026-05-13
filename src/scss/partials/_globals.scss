@@ -1,0 +1,39 @@
+@use "fonts" as f;
+@use "variables" as v;
+@use "sass:map";
+
+@layer base {
+  :root {
+    --main-font: #{f.$mainFont}; /* concaténation */
+    --spacing: #{v.$spacing};
+    @each $name, $value in v.$colors {
+      --#{$name}: #{$value};
+    }
+    @each $name, $map in v.$agnostic {
+      --#{$name}: var(--#{map.get($map, "light")});
+    }
+
+    @media (prefers-color-scheme: dark) {
+      @each $name, $map in v.$agnostic {
+        --#{$name}: var(--#{map.get($map, "dark")});
+      }
+    }
+  }
+
+  .dark,
+  [data-theme="dark"] {
+    @each $name, $map in v.$agnostic {
+      --#{$name}: var(--#{map.get($map, "dark")});
+    }
+  }
+
+  body {
+    font-family: var(--main-font);
+    background-color: var(--body-bg);
+    color: var(--body-text);
+  }
+
+  img {
+    max-width: 100%;
+  }
+}

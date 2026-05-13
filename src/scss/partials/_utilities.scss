@@ -1,0 +1,35 @@
+$sides: (
+  t: top,
+  b: bottom,
+  l: left,
+  r: right,
+);
+@layer utilities {
+  @for $i from 0 through 6 {
+    .m-#{$i} {
+      margin: calc($i * var(--spacing));
+    }
+    .p-#{$i} {
+      padding: calc($i * var(--spacing));
+    }
+  }
+
+  @for $i from 0 through 6 {
+    @each $letter, $side in $sides {
+      .m#{$letter}-#{$i} {
+        margin-#{$side}: calc($i * var(--spacing));
+      }
+      .p#{$letter}-#{$i} {
+        padding-#{$side}: calc($i * var(--spacing));
+      }
+    }
+  }
+}
+/*
+
+Créer une map $sides du type (t:top, b: bottom...)
+A partir de cette map, définir les classes .mt-0, mt-1...
+
+
+
+*/
